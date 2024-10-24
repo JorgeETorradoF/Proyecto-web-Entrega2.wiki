@@ -1,4 +1,7 @@
 # Proyecto: ArriendaTuFinca
+***
+
+
 
 ## Introduccion
 
@@ -9,6 +12,8 @@ El objetivo principal de esta segunda entrega es demostrar la integración efect
 Aunque aún no se ha implementado un sistema de autenticación, esta entrega se ha centrado en garantizar que las funcionalidades operen correctamente para un usuario ficticio, manteniendo una arquitectura escalable y flexible. La documentación que sigue describe la estructura de la aplicación, los componentes clave, los modelos de datos, los servicios, así como las pruebas realizadas para verificar que cada historia de usuario funcione según lo esperado.
 
 Esta entrega sienta las bases para futuras implementaciones, incluyendo las pruebas de carga, la autenticación mediante JWT, y el manejo avanzado de seguridad y errores que se abordarán en la tercera fase del proyecto.
+
+***
 
 ## Componentes
 
@@ -34,6 +39,8 @@ LoginRegisterComponent: Maneja la autenticación (login y registro) de los usuar
 6. Componente Menú
 MenuComponent: Representa el menú de navegación de la aplicación. Este componente se muestra en todas las vistas para permitir la navegación entre las diferentes secciones.
 
+***
+
 ## Rutas(Routes)
 
 La configuración de rutas es un elemento esencial en la aplicación Angular, ya que permite la navegación entre las diferentes vistas de la aplicación. Se define mediante el RouterModule y se utilizan en combinación con los componentes para mostrar las diferentes páginas disponibles para los usuarios. La aplicación gestiona dos tipos principales de usuarios, el Usuario Arrendador y el Usuario Arrendatario, y cada uno tiene su propio conjunto de rutas que le permiten acceder a las funcionalidades específicas.
@@ -48,19 +55,18 @@ Módulo AppRoutingModule: Este módulo importa RouterModule.forRoot(routes) para
 Rutas principales de la aplicación
 A continuación se detallan las rutas principales de la aplicación y el propósito de cada una:
 
-#### Ruta principal (Home)
+1. #### **Ruta principal (Home)**
 
 Path: ''
 Componente: PaginaPrincipalComponent
 Descripción: Esta ruta carga la página principal de la aplicación. Se activa cuando el usuario accede a la raíz del sitio (es decir, /).
 
-#### Ruta de Login
-
+2. #### **Ruta de Login**
 Path: 'login'
 Componente: LoginRegisterComponent
 Descripción: Carga el componente de login y registro, donde los usuarios pueden autenticarse.
 
-#### Rutas para el Arrendador
+3. #### **Rutas para el Arrendador**
 
 Contratos del arrendador:
 
@@ -101,7 +107,7 @@ Path: 'arrendador/:idArrendador/calificar'
 Componente: CalificarArrendatarioComponent
 Descripción: Permite al arrendador calificar a un arrendatario.
 
-#### Rutas para el Arrendatario
+4. #### **Rutas para el Arrendatario**
 
 Contratos del arrendatario:
 
@@ -124,7 +130,7 @@ Path: 'arrendatario/:idArrendatario/calificar'
 Componente: CalificarArrendadorComponent
 Descripción: Permite al arrendatario calificar al arrendador después de la finalización del contrato.
 
-#### Carga diferida (Lazy Loading)
+5. #### **Carga diferida (Lazy Loading)**
 Una de las rutas utiliza lazy loading, lo cual permite cargar componentes solo cuando son necesarios:
 
 Ruta: 'solicitar-arriendo/:id'
