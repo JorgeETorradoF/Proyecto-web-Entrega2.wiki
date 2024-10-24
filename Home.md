@@ -138,7 +138,7 @@ Componente: SolicitarArriendoComponent
 Método: loadComponent: () => import('./arrendatario/solicitar-arriendo/solicitar-arriendo.component').then(m => m.SolicitarArriendoComponent)
 Descripción: Esto optimiza el rendimiento de la aplicación, cargando el componente solo cuando el usuario accede a esta ruta.
 
-### Sección de Routes (Enrutamiento) en el BackEnd
+### Sección de Routes (Endpoints API) en el BackEnd
 
 ### 1. ControladorArrendador.java
 
