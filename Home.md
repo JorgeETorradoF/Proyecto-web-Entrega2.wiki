@@ -36,12 +36,101 @@ MenuComponent: Representa el menú de navegación de la aplicación. Este compon
 
 ## Rutas(Routes)
 
-### Descripción General
 La configuración de rutas es un elemento esencial en la aplicación Angular, ya que permite la navegación entre las diferentes vistas de la aplicación. Se define mediante el RouterModule y se utilizan en combinación con los componentes para mostrar las diferentes páginas disponibles para los usuarios. La aplicación gestiona dos tipos principales de usuarios, el Usuario Arrendador y el Usuario Arrendatario, y cada uno tiene su propio conjunto de rutas que le permiten acceder a las funcionalidades específicas.
 
-### Configuración de las Rutas
-La configuración de rutas se encuentra en el archivo app-routing.module.ts, que centraliza todas las rutas de la aplicación. 
+### Sección de Routes (Enrutamiento) en el Frontend
 
+La configuración de rutas se encuentra en el archivo app-routing.module.ts, que centraliza todas las rutas de la aplicación. El archivo app-routing.module.ts incluye las siguientes secciones:
+
+Importaciones: Se importan los módulos necesarios para el enrutamiento (RouterModule y Routes de @angular/router), así como los componentes que se usarán en las rutas.
+Constante routes: Define un arreglo de rutas con el formato { path: 'url', component: Componente }, donde path es la URL y component es el componente a cargar. También permite la navegación con parámetros dinámicos.
+Módulo AppRoutingModule: Este módulo importa RouterModule.forRoot(routes) para habilitar el enrutamiento y exporta RouterModule para que esté disponible en toda la aplicación.
+Rutas principales de la aplicación
+A continuación se detallan las rutas principales de la aplicación y el propósito de cada una:
+
+#### Ruta principal (Home)
+
+Path: ''
+Componente: PaginaPrincipalComponent
+Descripción: Esta ruta carga la página principal de la aplicación. Se activa cuando el usuario accede a la raíz del sitio (es decir, /).
+
+#### Ruta de Login
+
+Path: 'login'
+Componente: LoginRegisterComponent
+Descripción: Carga el componente de login y registro, donde los usuarios pueden autenticarse.
+
+#### Rutas para el Arrendador
+
+Contratos del arrendador:
+
+Path: 'arrendador/:idArrendador/contratos'
+Componente: ContratosArrendadorComponent
+Descripción: Permite al arrendador ver los contratos asociados a su cuenta, identificado por idArrendador.
+Página principal del arrendador:
+
+Path: 'arrendador/:idArrendador'
+Componente: PrincipalArrendadorComponent
+Descripción: Carga la vista principal para el arrendador.
+Gestión de propiedades del arrendador:
+
+Path: 'arrendador/:idArrendador/propiedades'
+
+Componente: PropiedadesArrendadorComponent
+
+Descripción: Muestra todas las propiedades del arrendador.
+
+Crear propiedad:
+
+Path: 'arrendador/:idArrendador/propiedades/crear-propiedad'
+Componente: CrearPropiedadComponent
+Descripción: Permite al arrendador crear una nueva propiedad.
+Detalle de propiedad:
+
+Path: 'arrendador/:idArrendador/propiedades/detalle-propiedad/:idPropiedad'
+Componente: DetallePropiedadComponent
+Descripción: Muestra los detalles de una propiedad específica.
+Editar propiedad:
+
+Path: 'arrendador/:idArrendador/propiedades/editar-propiedad/:idPropiedad'
+Componente: EditarPropiedadComponent
+Descripción: Permite al arrendador editar una propiedad existente.
+Calificar arrendatario:
+
+Path: 'arrendador/:idArrendador/calificar'
+Componente: CalificarArrendatarioComponent
+Descripción: Permite al arrendador calificar a un arrendatario.
+
+#### Rutas para el Arrendatario
+
+Contratos del arrendatario:
+
+Path: 'arrendatario/:idArrendatario/contratos'
+Componente: ContratosArrendatarioComponent
+Descripción: Permite al arrendatario ver los contratos que tiene activos.
+Página principal del arrendatario:
+
+Path: 'arrendatario/:idArrendatario'
+Componente: PrincipalArrendatarioComponent
+Descripción: Carga la vista principal para el arrendatario.
+Solicitar arriendo:
+
+Path: 'solicitar-arriendo/:id'
+Componente (Carga diferida): SolicitarArriendoComponent
+Descripción: Permite al arrendatario solicitar el arriendo de una propiedad específica.
+Calificar arrendador:
+
+Path: 'arrendatario/:idArrendatario/calificar'
+Componente: CalificarArrendadorComponent
+Descripción: Permite al arrendatario calificar al arrendador después de la finalización del contrato.
+
+#### Carga diferida (Lazy Loading)
+Una de las rutas utiliza lazy loading, lo cual permite cargar componentes solo cuando son necesarios:
+
+Ruta: 'solicitar-arriendo/:id'
+Componente: SolicitarArriendoComponent
+Método: loadComponent: () => import('./arrendatario/solicitar-arriendo/solicitar-arriendo.component').then(m => m.SolicitarArriendoComponent)
+Descripción: Esto optimiza el rendimiento de la aplicación, cargando el componente solo cuando el usuario accede a esta ruta.
 
 
 
