@@ -138,5 +138,126 @@ Componente: SolicitarArriendoComponent
 Método: loadComponent: () => import('./arrendatario/solicitar-arriendo/solicitar-arriendo.component').then(m => m.SolicitarArriendoComponent)
 Descripción: Esto optimiza el rendimiento de la aplicación, cargando el componente solo cuando el usuario accede a esta ruta.
 
+### Sección de Routes (Enrutamiento) en el BackEnd
+
+* #### ControladorArrendador.java
+
+* POST /api/arrendador/{id}/registrar-propiedad:
+
+1. Funcionalidad: Permite al arrendador registrar una nueva propiedad. Los detalles de la propiedad (como nombre, ubicación, características) se envían en un PropiedadDTO, junto con una imagen opcional que se almacena en el servidor.
+2. Descripción: Registra una propiedad para el arrendador con el ID especificado y guarda una imagen asociada en el servidor.
+3. Request: Multipart form-data con PropiedadDTO y imagen.
+4. Response: JSON con la información de la propiedad registrada.
+  
+* GET /api/arrendador/{id}/imagenes/{nombreImagen}:
+
+1. Funcionalidad: Devuelve la imagen de una propiedad registrada.
+2. Descripción: Busca la imagen en el servidor y la devuelve como un array de bytes.
+3. Response: Array de bytes que representa la imagen.
+ 
+* GET /api/arrendador/{id}/propiedades:
+
+1. Funcionalidad: Devuelve todas las propiedades asociadas al arrendador.
+2. Descripción: Recupera las propiedades de un arrendador específico.
+3. Response: Lista de propiedades en formato JSON.
+  
+* PUT /api/arrendador/{id}/modificar-propiedad/{propId}:
+
+1. Funcionalidad: Modifica los detalles de una propiedad existente.
+2. Descripción: Permite actualizar los datos de una propiedad previamente registrada por el arrendador.
+3. Request: JSON con los detalles de la propiedad.
+4. Response: JSON con la información actualizada de la propiedad.
+  
+* GET /api/arrendador/{id}/propiedad/{propiedadId}:
+
+1. Funcionalidad: Muestra el detalle de una propiedad específica.
+2. Descripción: Devuelve la información detallada de una propiedad.
+3. Response: Detalles de la propiedad en JSON.
+  
+* GET /api/arrendador/{id}/mis-contratos:
+
+1. Funcionalidad: Devuelve todos los contratos del arrendador.
+2. Descripción: Muestra los contratos asociados al arrendador.
+3. Response: Lista de contratos en JSON.
+  
+* PUT /api/arrendador/{id}/aceptar-contrato/{contratoId}:
+
+1. Funcionalidad: Acepta un contrato de arriendo.
+2. Descripción: Permite al arrendador aceptar un contrato que estaba pendiente.
+3. Response: Detalles del contrato aceptado.
+  
+* PUT /api/arrendador/{id}/rechazar-contrato/{contratoId}:
+
+1. Funcionalidad: Rechaza un contrato de arriendo.
+2. Descripción: Permite al arrendador rechazar un contrato.
+3. Response: Detalles del contrato rechazado.
+  
+* #### ControladorArrendatario.java
+
+* POST /api/arrendatario/{id}/solicitar-arriendo/{idPropiedad}:
+
+1. Funcionalidad: Permite al arrendatario solicitar el arriendo de una propiedad.
+2. Descripción: El arrendatario puede solicitar el arriendo de una propiedad mediante un ContratoDTO.
+3. Request: JSON con los detalles del contrato.
+4. Response: JSON con la información del contrato registrado.
+
+* GET /api/arrendatario/{id}/mis-contratos:
+
+1. Funcionalidad: Devuelve todos los contratos del arrendatario.
+2. Descripción: Muestra los contratos que el arrendatario tiene asociados.
+3. Response: Lista de contratos en formato JSON.
+
+* #### ControladorCalificacion.java
+
+* POST /api/calificaciones/arrendador/{id}:
+
+1. Funcionalidad: Permite calificar a un arrendador.
+2. Descripción: El usuario puede calificar a un arrendador con una puntuación numérica.
+3. Request: Calificación en formato Double.
+4. Response: JSON con el resultado de la calificación.
+
+* POST /api/calificaciones/arrendatario/{id}:
+
+1. Funcionalidad: Permite calificar a un arrendatario.
+2. Descripción: El usuario puede calificar a un arrendatario con una puntuación numérica.
+3. Request: Calificación en formato Float.
+4. Response: JSON con el resultado de la calificación.
+* #### ControladorGetAll.java
+
+* GET /api/get-propiedades:
+
+1. Funcionalidad: Devuelve todas las propiedades registradas en la plataforma.
+2. Descripción: Recupera todas las propiedades disponibles sin filtrar por usuario.
+3. Response: Lista de propiedades en JSON.
+
+* #### GET /api/get-arrendadores:
+
+1. Funcionalidad: Devuelve todos los arrendadores registrados.
+2. Descripción: Recupera la lista completa de arrendadores en la plataforma.
+3. Response: Lista de arrendadores en JSON.
+
+* GET /api/get-arrendatarios:
+
+1. Funcionalidad: Devuelve todos los arrendatarios registrados.
+2. Descripción: Recupera la lista completa de arrendatarios en la plataforma.
+3. Response: Lista de arrendatarios en JSON.
+
+*#### ControladorLogin.java
+
+* POST /api/iniciar-sesion:
+
+1. Funcionalidad: Inicia sesión para un usuario arrendador o arrendatario.
+2. Descripción: Verifica las credenciales del usuario y redirige a la ruta adecuada según su tipo (arrendador o arrendatario).
+3. Request: JSON con las credenciales de inicio de sesión (LoginDTO).
+4. Response: URL de redirección al perfil del usuario.
+
+* #### ControladorRegistro.java
+
+* POST /api/crear-cuenta:
+
+1. Funcionalidad: Registra un nuevo usuario.
+2. Descripción: Crea un nuevo usuario en la plataforma, verificando si el correo ya está registrado.
+3. Request: JSON con los detalles del nuevo usuario (RegistroDTO).
+4. Response: JSON con los detalles del usuario registrado o un mensaje de error.
 
 
