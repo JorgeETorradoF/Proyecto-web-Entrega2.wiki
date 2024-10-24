@@ -140,7 +140,7 @@ Descripción: Esto optimiza el rendimiento de la aplicación, cargando el compon
 
 ### Sección de Routes (Enrutamiento) en el BackEnd
 
-* #### ControladorArrendador.java
+### 1. ControladorArrendador.java
 
 * POST /api/arrendador/{id}/registrar-propiedad:
 
@@ -192,7 +192,7 @@ Descripción: Esto optimiza el rendimiento de la aplicación, cargando el compon
 2. Descripción: Permite al arrendador rechazar un contrato.
 3. Response: Detalles del contrato rechazado.
   
-* #### ControladorArrendatario.java
+### 2. ControladorArrendatario.java
 
 * POST /api/arrendatario/{id}/solicitar-arriendo/{idPropiedad}:
 
@@ -207,7 +207,7 @@ Descripción: Esto optimiza el rendimiento de la aplicación, cargando el compon
 2. Descripción: Muestra los contratos que el arrendatario tiene asociados.
 3. Response: Lista de contratos en formato JSON.
 
-* #### ControladorCalificacion.java
+### 3. ControladorCalificacion.java
 
 * POST /api/calificaciones/arrendador/{id}:
 
@@ -222,7 +222,8 @@ Descripción: Esto optimiza el rendimiento de la aplicación, cargando el compon
 2. Descripción: El usuario puede calificar a un arrendatario con una puntuación numérica.
 3. Request: Calificación en formato Float.
 4. Response: JSON con el resultado de la calificación.
-* #### ControladorGetAll.java
+
+### 4. ControladorGetAll.java
 
 * GET /api/get-propiedades:
 
@@ -230,7 +231,7 @@ Descripción: Esto optimiza el rendimiento de la aplicación, cargando el compon
 2. Descripción: Recupera todas las propiedades disponibles sin filtrar por usuario.
 3. Response: Lista de propiedades en JSON.
 
-* #### GET /api/get-arrendadores:
+* GET /api/get-arrendadores:
 
 1. Funcionalidad: Devuelve todos los arrendadores registrados.
 2. Descripción: Recupera la lista completa de arrendadores en la plataforma.
@@ -242,7 +243,7 @@ Descripción: Esto optimiza el rendimiento de la aplicación, cargando el compon
 2. Descripción: Recupera la lista completa de arrendatarios en la plataforma.
 3. Response: Lista de arrendatarios en JSON.
 
-*#### ControladorLogin.java
+### 5. ControladorLogin.java
 
 * POST /api/iniciar-sesion:
 
@@ -251,7 +252,7 @@ Descripción: Esto optimiza el rendimiento de la aplicación, cargando el compon
 3. Request: JSON con las credenciales de inicio de sesión (LoginDTO).
 4. Response: URL de redirección al perfil del usuario.
 
-* #### ControladorRegistro.java
+### 6. ControladorRegistro.java
 
 * POST /api/crear-cuenta:
 
